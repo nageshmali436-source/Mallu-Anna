@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>New Home Congratulations | Mallu Anna</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Montserrat:wght@700&family=Dancing+Script:wght@700&display=swap">
+    <style>
+        /* Mobile-first responsive design */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html {
+            height: 100%;
+            overflow-x: hidden;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8f4e5 0%, #fff9db 50%, #fef7e6 100%);
+            color: #333;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+        
+        /* Main Container */
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            border-radius: 25px;
+            padding: 25px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+            margin-top: 20px;
+            text-align: center;
+            border: 3px solid #ff7e5f;
+        }
+        
+        /* Header */
+        .header {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.8rem, 7vw, 2.5rem);
+            color: #ff7e5f;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(255, 126, 95, 0.2);
+        }
+        
+        .subtitle {
+            font-size: clamp(1rem, 4vw, 1.2rem);
+            color: #666;
+            font-weight: 500;
+        }
+        
+        /* Home Animation Container */
+        .home-container {
+            width: 100%;
+            height: 250px;
+            position: relative;
+            margin: 25px auto;
+            perspective: 1000px;
+        }
+        
+        .home {
+            position: absolute;
+            width: 200px;
+            height: 180px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            animation: floatHome 6s ease-in-out infinite;
+        }
+        
+        /* Home Structure */
+        .roof {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-bottom: 80px solid #ff7e5f;
+            top: 0;
+            left: 0;
+            animation: roofColor 8s infinite alternate;
+        }
+        
+        .house-body {
+            position: absolute;
+            width: 180px;
+            height: 120px;
+            background: #feb47b;
+            bottom: 0;
+            left: 10px;
+            border-radius: 10px 10px 0 0;
+            animation: houseColor 8s infinite alternate;
+        }
+        
+        .door {
+            position: absolute;
+            width: 50px;
+            height: 80px;
+            background: #8b4513;
+            bottom: 0;
+            left: 75px;
+            border-radius: 5px 5px 0 0;
+            animation: doorOpen 10s infinite;
+        }
+        
+        .door-knob {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: gold;
+            border-radius: 50%;
+            top: 40px;
+            right: 8px;
+        }
+        
+        .window {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #a6e3ff;
+            border-radius: 5px;
+            border: 3px solid #fff;
+            animation: windowGlow 5s infinite alternate;
+        }
+        
+        .window.left {
+            top: 30px;
+            left: 20px;
+        }
+        
+        .window.right {
+            top: 30px;
+            right: 20px;
+        }
+        
+        .chimney {
+            position: absolute;
+            width: 25px;
+            height: 40px;
+            background: #cc6666;
+            top: -30px;
+            right: 50px;
+            animation: chimneySmoke 15s infinite;
+        }
+        
+        /* Smoke animation */
+        .smoke {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            top: -45px;
+            right: 57px;
+            opacity: 0;
+            animation: smokeRise 4s infinite;
+        }
+        
+        .smoke:nth-child(2) {
+            animation-delay: 0.5s;
+            width: 18px;
+            height: 18px;
+            right: 60px;
+        }
+        
+        .smoke:nth-child(3) {
+            animation-delay: 1s;
+            width: 12px;
+            height: 12px;
+            right: 54px;
+        }
+        
+        /* Welcome Mat */
+        .welcome-mat {
+            position: absolute;
+            width: 70px;
+            height: 30px;
+            background: #ffcc00;
+            bottom: -15px;
+            left: 65px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.7rem;
+            color: #333;
+            animation: matColor 6s infinite alternate;
+        }
+        
+        /* Congratulations Message */
+        .congrats-message {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff 100%);
+            border-radius: 20px;
+            padding: 25px 20px;
+            margin: 25px 0;
+            text-align: center;
+            border: 2px dashed #ff7e5f;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .congrats-message h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.8rem, 6vw, 2.3rem);
+            color: #ff7e5f;
+            margin-bottom: 15px;
+        }
+        
+        .message-text {
+            font-size: clamp(1rem, 4vw, 1.1rem);
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 15px;
+        }
+        
+        .highlight-name {
+            color: #ff7e5f;
+            font-weight: 700;
+            font-size: clamp(1.1rem, 4.5vw, 1.3rem);
+        }
+        
+        /* Wishes List */
+        .wishes-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin: 25px 0;
+        }
+        
+        .wish-item {
+            background: rgba(255, 126, 95, 0.1);
+            padding: 15px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-align: left;
+            border-left: 4px solid #ff7e5f;
+            transition: transform 0.3s;
+        }
+        
+        .wish-item:active {
+            transform: scale(0.98);
+        }
+        
+        .wish-item i {
+            color: #ff7e5f;
+            font-size: 1.5rem;
+            min-width: 30px;
+        }
+        
+        .wish-text {
+            font-size: clamp(0.95rem, 3.8vw, 1.05rem);
+            color: #444;
+        }
+        
+        /* Celebration Elements */
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background: #ff7e5f;
+            border-radius: 50%;
+            z-index: 1;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .celebration-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 5vw, 1.8rem);
+            color: #ff7e5f;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #777;
+            font-size: clamp(0.85rem, 3.5vw, 0.95rem);
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 5vw, 1.8rem);
+            color: #ff7e5f;
+            margin-top: 10px;
+        }
+        
+        /* Animations */
+        @keyframes floatHome {
+            0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+            50% { transform: translate(-50%, -50%) translateY(-10px); }
+        }
+        
+        @keyframes roofColor {
+            0% { border-bottom-color: #ff7e5f; }
+            50% { border-bottom-color: #ff9a8b; }
+            100% { border-bottom-color: #ff7e5f; }
+        }
+        
+        @keyframes houseColor {
+            0% { background: #feb47b; }
+            50% { background: #ffcc99; }
+            100% { background: #feb47b; }
+        }
+        
+        @keyframes doorOpen {
+            0%, 70%, 100% { transform: translateX(0); background: #8b4513; }
+            75%, 85% { transform: translateX(-10px); background: #a0522d; }
+        }
+        
+        @keyframes windowGlow {
+            0%, 60%, 100% { background: #a6e3ff; box-shadow: 0 0 5px #a6e3ff; }
+            30%, 90% { background: #d4f1ff; box-shadow: 0 0 15px #d4f1ff; }
+        }
+        
+        @keyframes chimneySmoke {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        @keyframes smokeRise {
+            0% { opacity: 0; transform: translateY(0) scale(1); }
+            20% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-80px) scale(2); }
+        }
+        
+        @keyframes matColor {
+            0% { background: #ffcc00; }
+            50% { background: #ffdd55; }
+            100% { background: #ffcc00; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+        }
+        
+        /* Touch-friendly sizes */
+        @media (max-width: 480px) {
+            .home-container {
+                height: 220px;
+            }
+            
+            .home {
+                width: 180px;
+                height: 160px;
+            }
+            
+            .roof {
+                border-left: 90px solid transparent;
+                border-right: 90px solid transparent;
+                border-bottom: 70px solid #ff7e5f;
+            }
+            
+            .house-body {
+                width: 160px;
+                height: 100px;
+                left: 10px;
+            }
+            
+            .door {
+                left: 65px;
+                width: 45px;
+                height: 70px;
+            }
+            
+            .window {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .window.left {
+                left: 15px;
+            }
+            
+            .window.right {
+                right: 15px;
+            }
+            
+            .welcome-mat {
+                left: 55px;
+                width: 60px;
+            }
+        }
+        
+        /* Landscape mode */
+        @media (max-height: 600px) and (orientation: landscape) {
+            body {
+                padding: 10px;
+                overflow-y: auto;
+            }
+            
+            .container {
+                margin-top: 10px;
+                padding: 20px 15px;
+            }
+            
+            .home-container {
+                height: 180px;
+            }
+            
+            .home {
+                width: 160px;
+                height: 140px;
+            }
+            
+            .roof {
+                border-left: 80px solid transparent;
+                border-right: 80px solid transparent;
+                border-bottom: 60px solid #ff7e5f;
+            }
+            
+            .house-body {
+                width: 140px;
+                height: 90px;
+            }
+            
+            .door {
+                left: 55px;
+                width: 40px;
+                height: 60px;
+            }
+        }
+        
+        /* Prevent text selection */
+        .no-select {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="no-select">
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏡 New Home Opening 🏡</h1>
+            <div class="subtitle">Heartiest Congratulations</div>
+        </div>
+        
+        <!-- Animated Home -->
+        <div class="home-container">
+            <div class="home">
+                <div class="roof"></div>
+                <div class="house-body"></div>
+                <div class="door">
+                    <div class="door-knob"></div>
+                </div>
+                <div class="window left"></div>
+                <div class="window right"></div>
+                <div class="chimney"></div>
+                <div class="smoke"></div>
+                <div class="smoke"></div>
+                <div class="smoke"></div>
+                <div class="welcome-mat">WELCOME</div>
+            </div>
+        </div>
+        
+        <!-- Celebration Text -->
+        <div class="celebration-text">
+            Congratulations Mallu Anna! 🎉
+        </div>
+        
+        <!-- Congratulations Message -->
+        <div class="congrats-message">
+            <h2>Warmest Congratulations!</h2>
+            <p class="message-text">
+                Dear <span class="highlight-name">Mallu Anna</span>, 
+                heartiest congratulations on your new home opening ceremony!
+                May this beautiful house be filled with endless happiness, laughter, 
+                and precious memories for years to come.
+            </p>
+            <p class="message-text">
+                A home is not just a place, it's a feeling of love, comfort, and belonging. 
+                May your new home be blessed with prosperity, peace, and togetherness.
+            </p>
+        </div>
+        
+        <!-- Wishes List -->
+        <div class="wishes-list">
+            <div class="wish-item">
+                <i class="fas fa-home"></i>
+                <div class="wish-text">May your home always be filled with joy and laughter</div>
+            </div>
+            <div class="wish-item">
+                <i class="fas fa-heart"></i>
+                <div class="wish-text">Wishing you endless love and togetherness</div>
+            </div>
+            <div class="wish-item">
+                <i class="fas fa-star"></i>
+                <div class="wish-text">May prosperity and success always knock on your door</div>
+            </div>
+            <div class="wish-item">
+                <i class="fas fa-shield-alt"></i>
+                <div class="wish-text">May this home be a sanctuary of peace and safety</div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>Wishing you a lifetime of happiness in your new home</p>
+            <div class="signature">Best Wishes</div>
+            <p style="margin-top: 15px; font-size: 0.8rem;">
+                Tap anywhere for celebration! 🎊
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Mobile detection
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        
+        // Create confetti effect on tap
+        function createConfetti(x, y) {
+            const colors = ['#ff7e5f', '#feb47b', '#ffcc00', '#6a5acd', '#20b2aa'];
+            
+            for (let i = 0; i < 15; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                // Random properties
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const size = Math.random() * 10 + 5;
+                const angle = Math.random() * 360;
+                
+                // Set styles
+                confetti.style.width = `${size}px`;
+                confetti.style.height = `${size}px`;
+                confetti.style.background = color;
+                confetti.style.left = `${x}px`;
+                confetti.style.top = `${y}px`;
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                
+                // Add to body
+                document.body.appendChild(confetti);
+                
+                // Animation
+                const duration = Math.random() * 2 + 1;
+                const xMovement = (Math.random() - 0.5) * 200;
+                const yMovement = -(Math.random() * 150 + 100);
+                
+                confetti.animate([
+                    { 
+                        transform: `translate(0, 0) rotate(0deg)`,
+                        opacity: 1
+                    },
+                    { 
+                        transform: `translate(${xMovement}px, ${yMovement}px) rotate(${angle}deg)`,
+                        opacity: 0
+                    }
+                ], {
+                    duration: duration * 1000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                // Remove after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, duration * 1000);
+            }
+        }
+        
+        // Add touch/click event for confetti
+        document.addEventListener(isTouchDevice ? 'touchstart' : 'click', function(e) {
+            const x = isTouchDevice ? e.touches[0].clientX : e.clientX;
+            const y = isTouchDevice ? e.touches[0].clientY : e.clientY;
+            
+            createConfetti(x, y);
+            
+            // Add haptic feedback on mobile
+            if (isTouchDevice && navigator.vibrate) {
+                navigator.vibrate(30);
+            }
+        }, { passive: true });
+        
+        // Make home interactive
+        const homeElement = document.querySelector('.home');
+        const doorElement = document.querySelector('.door');
+        
+        // Open door on tap
+        doorElement.addEventListener(isTouchDevice ? 'touchstart' : 'click', function(e) {
+            if (isTouchDevice) e.preventDefault();
+            
+            // Animate door opening
+            doorElement.style.transform = 'translateX(-15px)';
+            doorElement.style.backgroundColor = '#a0522d';
+            
+            // Create special confetti for door
+            const rect = doorElement.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            
+            createConfetti(x, y);
+            
+            // Reset door after delay
+            setTimeout(() => {
+                doorElement.style.transform = '';
+                doorElement.style.backgroundColor = '';
+            }, 1000);
+        }, { passive: false });
+        
+        // Add floating lights to windows at night time
+        function addWindowLights() {
+            const currentHour = new Date().getHours();
+            const isNight = currentHour >= 18 || currentHour <= 6;
+            
+            if (isNight) {
+                const windows = document.querySelectorAll('.window');
+                windows.forEach(window => {
+                    window.style.animation = 'windowGlow 2s infinite alternate';
+                    window.style.boxShadow = '0 0 20px #ffdd55, 0 0 40px #ffcc00';
+                });
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            addWindowLights();
+            
+            // Auto-create some confetti on load
+            setTimeout(() => {
+                const centerX = window.innerWidth / 2;
+                const centerY = window.innerHeight / 2;
+                createConfetti(centerX, centerY);
+            }, 1500);
+            
+            // Add a welcome message in console (for fun)
+            console.log('%c🏡 Welcome to Mallu Anna\'s New Home! 🏡', 
+                'color: #ff7e5f; font-size: 18px; font-weight: bold;');
+            console.log('%cMay this home be filled with happiness and prosperity!', 
+                'color: #feb47b; font-size: 14px;');
+        });
+        
+        // Handle orientation change
+        window.addEventListener('orientationchange', function() {
+            // Force a reflow to fix any layout issues
+            document.body.style.display = 'none';
+            setTimeout(() => {
+                document.body.style.display = 'flex';
+            }, 10);
+        });
+        
+        // Prevent context menu on long press
+        document.addEventListener('contextmenu', function(e) {
+            if (isTouchDevice) {
+                e.preventDefault();
+                return false;
+            }
+        });
+    </script>
+</body>
+</html>
